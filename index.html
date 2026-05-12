@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crazy Pigeon — Privacy Policy</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      max-width: 680px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      color: #1a1a1a;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e0e0e0; background: #121212; }
+      a { color: #f5a623; }
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 4px; }
+    h2 { font-size: 1.15rem; margin-top: 28px; }
+    .updated { font-size: 0.85rem; color: #888; margin-bottom: 24px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: May 2026</p>
+
+  <p><strong>Crazy Pigeon</strong> is a Chrome extension that automates engagement and posting on X (formerly Twitter) on your behalf, using AI to draft comments, replies, and tweets that match a persona you define. This policy explains what data the extension handles and how.</p>
+
+  <h2>Data stored locally</h2>
+  <p>All extension data is stored on your device using the browser's built-in IndexedDB storage. This includes:</p>
+  <ul>
+    <li>Your persona definition (voice, topics, style, handle)</li>
+    <li>Queued tweets, drafted comments, and pending approvals</li>
+    <li>Engagement history (which posts the agent has interacted with, for dedup)</li>
+    <li>Your settings (permissions, timing, content filters, schedule)</li>
+    <li>Your Gemini API key</li>
+    <li>Run logs and the live activity feed</li>
+  </ul>
+  <p>None of this data is transmitted to us or any third party. It stays in your browser and you can delete it at any time by removing the extension.</p>
+
+  <h2>Third-party API usage</h2>
+  <p>The extension sends data to the <strong>Google Gemini API</strong> (<code>generativelanguage.googleapis.com</code>) to draft comments, replies, and tweets. This includes:</p>
+  <ul>
+    <li>Your persona block (voice, topics, style)</li>
+    <li>The text of the post being engaged with, and limited thread context</li>
+    <li>The image attached to a post, when one is present and relevant to the decision</li>
+    <li>Your content filter topics (so Gemini knows what to skip)</li>
+  </ul>
+  <p>These requests are made using <strong>your own Gemini API key</strong>, which you provide in the Settings tab. The extension never stores, proxies, or relays your API key through any server other than Google's.</p>
+  <p>Google's handling of data sent to the Gemini API is governed by <a href="https://ai.google.dev/gemini-api/terms" target="_blank">Google's Gemini API Terms of Service</a>.</p>
+
+  <h2>X (Twitter) interaction</h2>
+  <p>The extension opens X pages in browser tabs and reads tweets, replies, and notifications from the page DOM. It also writes to the page (typing into the composer and clicking buttons) to post on your behalf. It behaves like a regular browser tab signed in as you — no hidden requests, no API exploitation, no credential access. The extension does not access your X login credentials, your X password, or your direct messages.</p>
+
+  <h2>Data we collect</h2>
+  <p><strong>None.</strong> The extension has no server, no analytics, no telemetry, no tracking. We do not collect, store, or transmit any user data.</p>
+
+  <h2>Permissions explained</h2>
+  <ul>
+    <li><strong>storage / unlimitedStorage</strong> — save your persona, queue, engagements, settings, and logs locally in IndexedDB</li>
+    <li><strong>tabs / tabGroups</strong> — open and manage the X tabs used during a session (feed, notifications, posting), and group them so they don't clutter your workspace</li>
+    <li><strong>scripting</strong> — inject content scripts into X pages to read posts and to type and click on your behalf</li>
+    <li><strong>sidePanel</strong> — display the extension's UI as a Chrome side panel</li>
+    <li><strong>alarms</strong> — schedule the periodic notifications check and the scheduled-tweet posting tick</li>
+    <li><strong>notifications</strong> — alert you when the agent needs attention (e.g. you've been logged out of X, or a verification challenge appeared)</li>
+    <li><strong>contextMenus</strong> — add a right-click "Draft reply with Crazy Pigeon" entry on tweet links</li>
+    <li><strong>Host permissions (x.com, twitter.com, twimg.com)</strong> — required to interact with X pages and load tweet media</li>
+    <li><strong>generativelanguage.googleapis.com</strong> — Google's Gemini API endpoint used for AI generation</li>
+  </ul>
+
+  <h2>Your control</h2>
+  <p>The extension only acts while you have a session running. You can stop it at any time from the side panel. Each action can be set to <em>Auto</em> (the agent acts immediately), <em>Approval</em> (it queues a draft for your review), or <em>Paused</em> (it never does that action). Rejected drafts and manual skip lists are honored across sessions.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes, the updated version will be published with the extension update. The "last updated" date at the top will reflect the change.</p>
+
+  <h2>Contact</h2>
+  <p>Questions or concerns? Reach out on <a href="https://x.com/tsvtxt" target="_blank">X (@tsvtxt)</a> or <a href="https://linkedin.com/in/tsvetan-dimitrov" target="_blank">LinkedIn</a>.</p>
+</body>
+</html>
